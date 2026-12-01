@@ -1,0 +1,507 @@
+
+/* =====================================
+   GLOBAL STYLING
+   ===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+
+/* =====================================
+   HEADER
+   ===================================== */
+
+header {
+    background: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+
+/* =====================================
+   NAVIGATION
+   ===================================== */
+
+nav {
+    background: #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 14px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #bfdbfe;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+   ===================================== */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   QUICK OVERVIEW
+   ===================================== */
+
+.summary {
+    margin-top: 20px;
+    margin-bottom: 35px;
+}
+
+.summary h2 {
+    margin-bottom: 20px;
+    color: #1e3a8a;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid #2563eb;
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+}
+
+.summary-card small {
+    color: #059669;
+}
+
+
+/* =====================================
+   DASHBOARD CARDS
+   ===================================== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+
+/* =====================================
+   FORMS
+   ===================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    color: #1e293b;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =====================================
+   BUTTONS
+   ===================================== */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 7px 10px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+
+/* =====================================
+   LISTS
+   ===================================== */
+
+ul {
+    list-style: none;
+}
+
+li {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+li strong {
+    color: #1e3a8a;
+}
+
+li small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   STUDY RESOURCES
+   ===================================== */
+
+.resource-link {
+    display: inline-block;
+    color: #2563eb;
+    margin-top: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.resource-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   ASSIGNMENTS
+   ===================================== */
+
+#assignmentProgress {
+    color: #059669;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.assignment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.assignment-item input[type="checkbox"] {
+    width: auto;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.assignment-item .assignment-details {
+    flex: 1;
+}
+
+.assignment-item.completed .assignment-details {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+
+/* =====================================
+   TODAY'S FOCUS
+   ===================================== */
+
+.focus-subtitle {
+    color: #64748b;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+#focusProgress {
+    color: #059669;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.focus-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.focus-item input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
+.focus-item .focus-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.focus-item.completed .focus-text {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+
+/* =====================================
+   DARK MODE BUTTON
+   ===================================== */
+
+.theme-toggle {
+    width: auto;
+    padding: 9px 15px;
+    background: white;
+    color: #1e3a8a;
+    border: 1px solid #cbd5e1;
+}
+
+.theme-toggle:hover {
+    background: #e2e8f0;
+}
+
+
+/* =====================================
+   DARK MODE
+   ===================================== */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+    background: #020617;
+}
+
+body.dark-mode nav {
+    background: #1e293b;
+}
+
+body.dark-mode .welcome h2,
+body.dark-mode .summary h2,
+body.dark-mode .card h2 {
+    color: #93c5fd;
+}
+
+body.dark-mode .card,
+body.dark-mode .summary-card {
+    background: #1e293b;
+    color: #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .summary-card h3 {
+    color: #cbd5e1;
+}
+
+body.dark-mode .summary-card p {
+    color: #93c5fd;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+body.dark-mode li {
+    background: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode li strong {
+    color: #93c5fd;
+}
+
+body.dark-mode li small,
+body.dark-mode .focus-subtitle {
+    color: #cbd5e1;
+}
+
+body.dark-mode .theme-toggle {
+    background: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: #475569;
+}
+
+body.dark-mode .resource-link {
+    color: #93c5fd;
+}
+
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+    background: #1e3a8a;
+    color: white;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 15px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card p {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+/* NOTIFICATIONS */
+
+#notifications {
+    margin: 25px 0;
+}
+
+#notificationList {
+    margin-top: 15px;
+}
+
+.notification-item {
+    background: #f0f0ff;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 4px solid #6c63ff;
+}
+
+.notification-item p {
+    margin: 5px 0;
+}
+
+.notification-item small {
+    color: #777;
+}

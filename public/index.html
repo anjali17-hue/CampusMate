@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMate | College Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>🎓 CampusMate</h1>
+    <p>Your Personal College Companion</p>
+
+    <div class="header-buttons">
+      <button id="themeToggle">🌙 Dark Mode</button>
+      <button onclick="showProfile()">👤 My Profile</button>
+      <button onclick="logoutCampusMate()">Logout</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#timetable">Timetable</a>
+    <a href="#assignments">Assignments</a>
+    <a href="#exams">Exams</a>
+    <a href="#resources">Resources</a>
+    <a href="#focus">Today's Focus</a>
+  </nav>
+
+  <main>
+
+    <!-- PROFILE SECTION -->
+    <section id="profileSection" class="card" hidden>
+
+      <h2>👤 My Profile</h2>
+
+      <p><strong>Email:</strong>
+        <span id="profileEmail">Loading...</span>
+      </p>
+
+      <form id="profileForm">
+
+        <input
+          type="text"
+          id="profileName"
+          placeholder="Full Name"
+          required
+        >
+
+        <input
+          type="text"
+          id="profileCollege"
+          placeholder="College Name"
+        >
+
+        <input
+          type="text"
+          id="profileBranch"
+          placeholder="Branch / Department"
+        >
+
+        <select id="profileYear">
+          <option value="">Select Year</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+          <option value="4th Year">4th Year</option>
+        </select>
+
+        <select id="profileSemester">
+          <option value="">Select Semester</option>
+          <option value="1st Semester">1st Semester</option>
+          <option value="2nd Semester">2nd Semester</option>
+          <option value="3rd Semester">3rd Semester</option>
+          <option value="4th Semester">4th Semester</option>
+          <option value="5th Semester">5th Semester</option>
+          <option value="6th Semester">6th Semester</option>
+          <option value="7th Semester">7th Semester</option>
+          <option value="8th Semester">8th Semester</option>
+        </select>
+
+        <button type="submit">Save Profile</button>
+
+      </form>
+
+      <p id="profileMessage"></p>
+
+      <button onclick="hideProfile()">Back to Dashboard</button>
+
+    </section>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <h2>Welcome to CampusMate!</h2>
+      <p>Manage your college life in one place.</p>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="summary">
+
+      <div class="summary-card">
+        <h3>Total Assignments</h3>
+        <p id="totalAssignments">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Pending Assignments</h3>
+        <p id="pendingAssignments">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Upcoming Exams</h3>
+        <p id="totalExams">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Study Resources</h3>
+        <p id="totalResources">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Total Classes</h3>
+        <p id="totalClasses">0</p>
+      </div>
+
+    </section>
+<!-- SEARCH FEATURE -->
+<section class="card search-section">
+    <h2>🔍 Search CampusMate</h2>
+    <input
+        type="text"
+        id="globalSearch"
+        placeholder="Search assignments, exams, resources..."
+    >
+    <p id="searchMessage"></p>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section class="card" id="notifications">
+    <h2>🔔 Notifications & Reminders</h2>
+    <div id="notificationList">
+        <p>No new notifications.</p>
+    </div>
+</section>
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+      <div class="card" id="timetable">
+        <h2>📅 Class Timetable</h2>
+
+        <form id="timetableForm">
+          <input type="text" id="classSubject" placeholder="Subject name" required>
+
+          <select id="classDay" required>
+            <option value="">Select day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+          </select>
+
+          <input type="time" id="classTime" required>
+          <input type="text" id="classRoom" placeholder="Room / Location">
+
+          <button type="submit">Add Class</button>
+        </form>
+
+        <ul id="timetableList"></ul>
+      </div>
+
+      <div class="card" id="assignments">
+        <h2>📝 Assignments</h2>
+
+        <form id="assignmentForm">
+          <input type="text" id="assignmentName" placeholder="Assignment name" required>
+          <input type="date" id="assignmentDate" required>
+          <button type="submit">Add Assignment</button>
+        </form>
+
+        <p id="assignmentProgress"></p>
+        <ul id="assignmentList"></ul>
+      </div>
+
+      <div class="card" id="exams">
+        <h2>📚 Upcoming Exams</h2>
+
+        <form id="examForm">
+          <input type="text" id="examName" placeholder="Exam subject" required>
+          <input type="date" id="examDate" required>
+          <button type="submit">Add Exam</button>
+        </form>
+
+        <ul id="examList"></ul>
+      </div>
+
+      <div class="card" id="resources">
+        <h2>🔗 Study Resources</h2>
+
+        <form id="resourceForm">
+          <input type="text" id="resourceTitle" placeholder="Resource title" required>
+          <input type="text" id="resourceSubject" placeholder="Subject" required>
+          <input type="url" id="resourceLink" placeholder="Resource URL" required>
+          <button type="submit">Add Resource</button>
+        </form>
+
+        <ul id="resourceList"></ul>
+      </div>
+
+      <div class="card" id="focus">
+        <h2>🎯 Today's Focus</h2>
+
+        <form id="focusForm">
+          <input type="text" id="focusInput" placeholder="Enter today's task" required>
+          <button type="submit">Add Task</button>
+        </form>
+
+        <p id="focusProgress"></p>
+        <ul id="focusList"></ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Made with ❤️ for students | CampusMate</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
