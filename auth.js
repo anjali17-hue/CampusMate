@@ -1,132 +1,47 @@
 
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+# 🎓 CampusMate – Your College Companion
 
-import { auth } from "./firebase.js";
+A web-based college companion designed to help students manage their academic activities in one place.
 
-const authForm = document.getElementById("authForm");
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
-const submitBtn = document.getElementById("submitBtn");
-const message = document.getElementById("message");
-const forgotPassword = document.getElementById("forgotPassword");
+## 🚀 Live Demo
+[Open CampusMate](https://campusmate-aeb6e.web.app)
 
-let isSignup = false;
+## ✨ Features
+- 🔐 User Registration and Login
+- 📅 Timetable Management
+- 📝 Assignment Tracking
+- 📚 Study Resources
+- 🗓️ Exam Management
+- 🎯 Today's Focus
+- 🔔 Assignment and Exam Reminders
+- 👤 Personal Profile Management
+- 🌙 Dark and Light Mode
+- 🔍 Global Search
 
-// LOGIN TAB
-loginTab.addEventListener("click", () => {
-  isSignup = false;
+## 🛠️ Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Hosting
 
-  loginTab.classList.add("active");
-  signupTab.classList.remove("active");
+## 📸 Project Preview
 
-  submitBtn.textContent = "Login";
-  document.getElementById("password").autocomplete =
-    "current-password";
+![CampusMate Dashboard](<CampusMate Dashboard.png>)
 
-  message.textContent = "";
-});
+## ⚙️ Project Setup
+1. Clone this repository.
+2. Open the project folder in VS Code.
+3. Configure Firebase in `firebase.js`.
+4. Run using Live Server.
 
-// SIGNUP TAB
-signupTab.addEventListener("click", () => {
-  isSignup = true;
+## 🌐 Deployment
+Hosted using Firebase Hosting.
 
-  signupTab.classList.add("active");
-  loginTab.classList.remove("active");
+## 👩‍💻 Developer
+**Anjali Saini**
 
-  submitBtn.textContent = "Create Account";
-  document.getElementById("password").autocomplete =
-    "new-password";
+---
+Built to make college life more organized and productive! ❤️
 
-  message.textContent = "";
-});
-
-// LOGIN / SIGNUP
-authForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  submitBtn.disabled = true;
-  message.textContent = "Please wait...";
-
-  try {
-    if (isSignup) {
-      await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      message.textContent = "Account created successfully!";
-    } else {
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      message.textContent = "Login successful!";
-    }
-
-    window.location.href = "index.html";
-
-  } catch (error) {
-    console.error(error);
-
-    const errorMessages = {
-      "auth/email-already-in-use":
-        "This email is already registered.",
-
-      "auth/invalid-email":
-        "Please enter a valid email.",
-
-      "auth/weak-password":
-        "Password must contain at least 6 characters.",
-
-      "auth/invalid-credential":
-        "Incorrect email or password.",
-
-      "auth/network-request-failed":
-        "Check your internet connection."
-    };
-
-    message.textContent =
-      errorMessages[error.code] ||
-      "Something went wrong. Please try again.";
-
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-// FORGOT PASSWORD
-if (forgotPassword) {
-  forgotPassword.addEventListener("click", async (event) => {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-
-    if (!email) {
-      message.textContent = "Please enter your email first.";
-      return;
-    }
-
-    try {
-      await sendPasswordResetEmail(auth, email);
-
-      message.textContent =
-        "Password reset link sent! Check your email.";
-
-    } catch (error) {
-      console.error(error);
-
-      message.textContent =
-        "Unable to send reset email. Please try again.";
-    }
-  });
-}
